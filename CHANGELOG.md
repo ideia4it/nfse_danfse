@@ -1,6 +1,6 @@
 # Changelog
 
-## Não lançado
+## 0.1.1
 
 - O QR Code passa a ser desenhado em vetor por um plugin do Typst embutido no pacote, e a biblioteca deixa de depender da `eqrcode`. O código impresso é o mesmo, módulo a módulo.
 
