@@ -11,7 +11,7 @@ mix precommit      # compile --warnings-as-errors + format + credo --strict + te
 
 ## Regras
 
-- Dependências de runtime: só `nfse`, `typst` e `eqrcode`
+- Dependências de runtime: só `nfse` e `typst`
 - Sem `Application`, sem processo e sem `Application.get_env`: tudo passa por opções
 - Teste é jornada, um por fluxo, com nome em inglês no estilo BDD; testes de um módulo ficam no arquivo de teste dele
 - Exemplos e fixtures usam a empresa fictícia "Studio Ana" e o CNPJ de teste `11222333000181`

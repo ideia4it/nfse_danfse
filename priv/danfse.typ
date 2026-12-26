@@ -1,6 +1,8 @@
 // DANFSe v2.0 na geometria do PDF que o Emissor Nacional gera com o MigraDoc. O template só
 // posiciona os textos prontos de fields.json; as regras de cada campo ficam em NfseDanfse.Fields.
 
+#import "qrypst.typ": encode as encode-qr
+
 #let data = json(read("fields.json", encoding: none))
 
 // Medidas verticais da Arial e da Microsoft Sans Serif em em. O MigraDoc põe o lineGap acima do
@@ -168,8 +170,20 @@
   )
 }
 
+// O PDF do governo aponta para a consulta sem a barra antes do "?", embora a NT 008 escreva
+// ".../ConsultaPublica/?tpc=1&chave=". O leiaute segue o PDF do governo.
+#let public-query-url = "https://www.nfse.gov.br/ConsultaPublica?tpc=1&chave="
+
 #let qr-code = {
-  at(491.9882pt, 44.7642pt, image("qr.png", width: 45pt))
+  let (modules, svg) = encode-qr(public-query-url + data.identification.access_key, ecc: "M")
+  // Os 45 pt do PDF do governo incluem dois módulos brancos de cada lado.
+  let margin = 2
+  let module = 45pt / (modules + 2 * margin)
+  at(
+    491.9882pt,
+    44.7642pt,
+    box(fill: white, inset: margin * module, image(svg, format: "svg", width: modules * module)),
+  )
   let caption = (
     "A autenticidade desta NFS-e pode ser verificada",
     "pela leitura deste código QR ou pela consulta da",
