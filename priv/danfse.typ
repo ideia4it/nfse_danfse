@@ -1,7 +1,7 @@
 // DANFSe v2.0 na geometria do PDF que o Emissor Nacional gera com o MigraDoc. O template só
 // posiciona os textos prontos de fields.json; as regras de cada campo ficam em NfseDanfse.Fields.
 
-#import "qrypst.typ": encode as encode-qr
+#import "@preview/qrypst:0.1.1": encode as encode-qr
 
 #let data = json(read("fields.json", encoding: none))
 

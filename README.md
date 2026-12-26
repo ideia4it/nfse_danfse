@@ -18,6 +18,8 @@ end
 
 Requer Elixir 1.18 ou mais novo. O pacote `typst` traz o compilador como NIF pré-compilado, então não é preciso instalar Rust.
 
+O QR Code é desenhado pelo [`qrypst`](https://typst.app/universe/package/qrypst/), um pacote do Typst. O Typst baixa o pacote de `packages.typst.org` no primeiro render e o guarda na pasta da variável de ambiente `CACHE_DIRECTORY` ou, sem ela, na pasta temporária do sistema. Sem internet e sem o pacote guardado, `render/2` devolve um erro com `kind: :render`.
+
 ## Exemplo
 
 O DANFSe de uma nota do "Studio Ana", como voltou da Sefin ou do ADN:
@@ -81,4 +83,4 @@ O XML e o PDF do portal usados na comparação ficam fora do repositório. Notas
 
 ## Licença
 
-MIT. A Liberation Sans embutida segue a SIL Open Font License 1.1 (veja `priv/fonts/LICENSE`). O QR Code é desenhado pelo `qrypst` embutido, em domínio público (Unlicense), que inclui o `qrcodegen`, sob a MIT (veja `priv/qrypst/`).
+MIT. A Liberation Sans embutida segue a SIL Open Font License 1.1 (veja `priv/fonts/LICENSE`).

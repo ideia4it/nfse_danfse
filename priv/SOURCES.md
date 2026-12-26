@@ -9,8 +9,4 @@
   do release em <https://github.com/liberationfonts/liberation-fonts/releases/tag/2.1.5>, sob a
   SIL Open Font License 1.1 (`fonts/LICENSE`). Tem as mesmas medidas da Arial e substitui as
   fontes da NT quando a opção `:fonts_dir` não é informada.
-- `qrypst/qrypst.wasm` e `qrypst/qrypst.typ`: plugin do Typst que desenha o QR Code, versão 0.1.1, do
-  release em <https://github.com/kljensen/qrypst/releases/tag/v0.1.1>, conferido com o `SHA256SUMS`
-  dele. Vai no pacote para que o Typst não baixe nada ao gerar a nota. É de domínio público
-  (`qrypst/LICENSE`) e inclui o `qrcodegen`, sob a licença MIT (`qrypst/LICENSE-qrcodegen`).
 - `municipios.csv`: gerado por `mix nfse_danfse.gen.places` a partir da API de localidades do IBGE.
