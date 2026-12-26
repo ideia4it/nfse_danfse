@@ -70,7 +70,7 @@ defmodule NfseDanfse.MixProject do
 
   defp package do
     [
-      licenses: ["MIT", "OFL-1.1"],
+      licenses: ["MIT", "OFL-1.1", "Unlicense"],
       links: %{"GitHub" => @source_url},
       files: ~w(lib priv mix.exs README.md LICENSE CHANGELOG.md)
     ]

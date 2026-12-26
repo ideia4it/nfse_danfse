@@ -4,14 +4,19 @@ defmodule NfseDanfse.Document do
   alias NfseDanfse.Error
   alias NfseDanfse.Fields
   alias NfseDanfse.FontName
-  alias NfseDanfse.QrPackage
 
   @template_path Path.expand("../../priv/danfse.typ", __DIR__)
   @logo_path Path.expand("../../priv/nfse_logo.png", __DIR__)
+  @qr_plugin_path Path.expand("../../priv/qrypst/qrypst.wasm", __DIR__)
+  @qr_module_path Path.expand("../../priv/qrypst/qrypst.typ", __DIR__)
   @external_resource @template_path
   @external_resource @logo_path
+  @external_resource @qr_plugin_path
+  @external_resource @qr_module_path
   @template File.read!(@template_path)
   @logo File.read!(@logo_path)
+  @qr_plugin File.read!(@qr_plugin_path)
+  @qr_module File.read!(@qr_module_path)
 
   @situations [nil, :cancelled, :replaced]
 
@@ -42,8 +47,7 @@ defmodule NfseDanfse.Document do
   @spec compile(binary(), keyword()) :: {:ok, {String.t(), keyword()}} | {:error, Error.t()}
   def compile(xml, opts) do
     with {:ok, opts} <- validate_options(opts),
-         {:ok, nfse} <- decode(xml),
-         :ok <- fetch_qr_package() do
+         {:ok, nfse} <- decode(xml) do
       fields = Fields.build(nfse, opts[:situation])
       {:ok, {@template, typst_options(fields, opts[:fonts_dir])}}
     end
@@ -146,19 +150,15 @@ defmodule NfseDanfse.Document do
     end
   end
 
-  defp fetch_qr_package do
-    with {:error, message} <- QrPackage.fetch() do
-      {:error, %Error{kind: :render, message: message}}
-    end
-  end
-
   defp typst_options(fields, fonts_dir) do
     families = if fonts_dir, do: @nt_families, else: @liberation_families
 
     [
       assets: [
         {"fields.json", JSON.encode!(Map.merge(fields, families))},
-        {"logo.png", @logo}
+        {"logo.png", @logo},
+        {"qrypst.typ", @qr_module},
+        {"qrypst.wasm", @qr_plugin}
       ],
       extra_fonts: [fonts_dir || Application.app_dir(:nfse_danfse, "priv/fonts")]
     ]
