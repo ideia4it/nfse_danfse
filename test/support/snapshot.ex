@@ -2,9 +2,10 @@ defmodule NfseDanfse.Snapshot do
   @moduledoc """
   Compara o DANFSe de uma nota com o hash guardado em `test/snapshots/<nome>.sha256`.
 
-  O hash é o SHA-256 do SVG normalizado: um elemento por linha e as imagens embutidas (`data:`)
-  trocadas por um marcador, para não depender do zlib que comprimiu o PNG do QR Code. Guardar só o
-  hash evita repor megabytes de SVG no git a cada ajuste de leiaute.
+  O hash é o SHA-256 do SVG normalizado: um elemento por linha e a logomarca embutida trocada
+  por um marcador. O QR Code, que o Typst embute como SVG, entra no hash: uma nota com outra chave ou
+  com outro link não confere. Guardar só o hash evita repor megabytes de SVG no git a cada ajuste de
+  leiaute.
 
   Na divergência grava `<nome>.actual.svg` e `<nome>.actual.png` ao lado do hash e falha.
   `UPDATE_SNAPSHOTS=1` regrava o hash e apaga os `.actual.*` que sobraram.
@@ -39,7 +40,7 @@ defmodule NfseDanfse.Snapshot do
   end
 
   defp normalize(svg) do
-    ~r/data:([^;,"]+)[^"]*/
+    ~r/data:(image\/png)[^"]*/
     |> Regex.replace(svg, "data:\\1;omitido")
     |> String.replace("><", ">\n<")
     |> Kernel.<>("\n")

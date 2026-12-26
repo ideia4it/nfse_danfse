@@ -35,11 +35,10 @@ defmodule NfseDanfse.MixProject do
 
   defp deps do
     [
-      # O leiaute foi medido contra o PDF do governo com o compilador do typst 0.4.5 e o QR Code com
-      # a matriz do eqrcode 0.2.1; uma versão nova pode mover glifos ou trocar módulos do QR.
+      # O leiaute foi medido contra o PDF do governo com o compilador do typst 0.4.5; uma
+      # versão nova pode mover glifos.
       {:nfse, "~> 0.1.0"},
       {:typst, "~> 0.4.5"},
-      {:eqrcode, "~> 0.2.1"},
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
       {:ex_doc, "~> 0.34", only: :dev, runtime: false}
     ]
@@ -71,7 +70,7 @@ defmodule NfseDanfse.MixProject do
 
   defp package do
     [
-      licenses: ["MIT", "OFL-1.1"],
+      licenses: ["MIT", "OFL-1.1", "Unlicense"],
       links: %{"GitHub" => @source_url},
       files: ~w(lib priv mix.exs README.md LICENSE CHANGELOG.md)
     ]

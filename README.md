@@ -4,7 +4,7 @@ Gera o PDF do DANFSe v2.0 a partir do XML da NFS-e Nacional, no mesmo leiaute qu
 
 Desde 15/07/2026 a API do ADN que devolvia o PDF está suspensa (NT 008 v1.01, item 1: a API "será sobrestada (suspensa) na data de 15 de julho de 2026"), e cada emissor passa a gerar o próprio DANFSe. Esta biblioteca lê o XML com a [`nfse`](https://github.com/ideia4it/nfse), monta os campos e compõe o PDF em uma página, sem depender de serviço externo.
 
-Só depende de `nfse`, `typst` e `eqrcode`.
+Só depende de `nfse` e `typst`.
 
 ## Instalação
 
@@ -81,4 +81,4 @@ O XML e o PDF do portal usados na comparação ficam fora do repositório. Notas
 
 ## Licença
 
-MIT. A Liberation Sans embutida segue a SIL Open Font License 1.1 (veja `priv/fonts/LICENSE`).
+MIT. A Liberation Sans embutida segue a SIL Open Font License 1.1 (veja `priv/fonts/LICENSE`). O QR Code é desenhado pelo `qrypst` embutido, em domínio público (Unlicense), que inclui o `qrcodegen`, sob a MIT (veja `priv/qrypst/`).

@@ -4,14 +4,19 @@ defmodule NfseDanfse.Document do
   alias NfseDanfse.Error
   alias NfseDanfse.Fields
   alias NfseDanfse.FontName
-  alias NfseDanfse.QrCode
 
   @template_path Path.expand("../../priv/danfse.typ", __DIR__)
   @logo_path Path.expand("../../priv/nfse_logo.png", __DIR__)
+  @qr_plugin_path Path.expand("../../priv/qrypst/qrypst.wasm", __DIR__)
+  @qr_module_path Path.expand("../../priv/qrypst/qrypst.typ", __DIR__)
   @external_resource @template_path
   @external_resource @logo_path
+  @external_resource @qr_plugin_path
+  @external_resource @qr_module_path
   @template File.read!(@template_path)
   @logo File.read!(@logo_path)
+  @qr_plugin File.read!(@qr_plugin_path)
+  @qr_module File.read!(@qr_module_path)
 
   @situations [nil, :cancelled, :replaced]
 
@@ -152,7 +157,8 @@ defmodule NfseDanfse.Document do
       assets: [
         {"fields.json", JSON.encode!(Map.merge(fields, families))},
         {"logo.png", @logo},
-        {"qr.png", QrCode.png(fields.identification.access_key)}
+        {"qrypst.typ", @qr_module},
+        {"qrypst.wasm", @qr_plugin}
       ],
       extra_fonts: [fonts_dir || Application.app_dir(:nfse_danfse, "priv/fonts")]
     ]
